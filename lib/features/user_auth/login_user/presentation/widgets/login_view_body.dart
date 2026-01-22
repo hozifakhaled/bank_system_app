@@ -254,14 +254,16 @@ class LoginBodyView extends StatelessWidget {
                       onPressed: () {
                         context.read<LoginUserCubit>().loginUser(
                           LoginRequest(
-                            email: context
-                                .read<LoginUserCubit>()
-                                .emailController
-                                .text,
-                            pinCode: context
-                                .read<LoginUserCubit>()
-                                .pinController
-                                .text,
+                       user: UserModel(
+                              email: context
+                                  .read<LoginUserCubit>()
+                                  .emailController
+                                  .text,
+                              pinCode: context
+                                  .read<LoginUserCubit>()
+                                  .pinController
+                                  .text,
+                            ),
                           ),
                         );
                       },
