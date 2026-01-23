@@ -4,7 +4,7 @@ import 'package:bank_system/features/home/presentation/pages/choice_account_type
 import 'package:bank_system/features/home/presentation/pages/home_current_view.dart';
 import 'package:bank_system/features/onboarding/presentation/screens/welcome_screen.dart';
 import 'package:bank_system/features/splash/presentation/screens/splash_screen.dart';
-import 'package:bank_system/features/user_auth/login_user/presentation/pages/login_view.dart';
+import 'package:bank_system/features/user_auth/login_user/presentation/pages/Login_Screen.dart';
 import 'package:bank_system/features/user_auth/signup_user/presentation/cubit/signup_user_cubit.dart';
 import 'package:bank_system/features/user_auth/signup_user/presentation/screens/choice_user_screen.dart';
 import 'package:bank_system/features/user_auth/signup_user/presentation/screens/signup_user_screen.dart';
@@ -35,7 +35,7 @@ class AppRouting {
       ),
         GoRoute(
         path: Routes.login,
-        builder: (context, state) => LoginPage(),
+        builder: (context, state) => LoginScreen(),
        
       ),
       

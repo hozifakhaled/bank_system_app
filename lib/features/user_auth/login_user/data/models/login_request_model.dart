@@ -1,15 +1,22 @@
 class LoginRequest {
+ final UserModel user;
+
+  LoginRequest({required this.user, });
+
+  Map<String, dynamic> toJson() {
+    return {'user': user.toJson()};
+  }
+}
+
+class UserModel {
   final String email;
+
   final String pinCode;
 
-  LoginRequest({
-    required this.email,
-    required this.pinCode,
-  });
-
-  // fromJson
- 
-  // toJson
+  UserModel({required this.email, required this.pinCode});
+  factory UserModel.fromJson(Map<String, dynamic> json) {
+    return UserModel(email: json['email'], pinCode: json['pinCode']);
+  }
   Map<String, dynamic> toJson() {
     return {
       'email': email,

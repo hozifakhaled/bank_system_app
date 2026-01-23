@@ -1,6 +1,7 @@
 
 import 'package:bank_system/core/databases/api/dio_consumer.dart';
 import 'package:bank_system/core/databases/api/endpoints.dart';
+import 'package:bank_system/core/errors/error_model.dart';
 import 'package:bank_system/core/errors/failure.dart';
 import 'package:bank_system/features/user_auth/signup_user/data/models/signup_user_model.dart';
 import 'package:bank_system/features/user_auth/signup_user/data/models/signup_user_response_model.dart';
@@ -17,7 +18,16 @@ class SignupUserRepositoryImpli implements SignupUserRepository {
   final response = await dioConsumer.post(path: Endpoints.signupUser, data: signupUserModel.toJson());
   return response.fold(
     (l) => Left(Failure(errMessage: l.toString())),
-  (r) => Right(SignupUserResponseModel.fromJson(r.data)),  
+  (response) {
+        if (response.statusCode == 200) {
+          final data = response.data;
+          return right(SignupUserResponseModel.fromJson(data));
+        } else {
+          final data = response.data;
+          final error = ErrorModel.fromJson(data);
+          return left(Failure(errMessage: " ${error.errorMessage}"));
+        }
+      },  
   );
 } on Exception catch (e) {
   return Left(Failure(errMessage: e.toString()));}
