@@ -386,7 +386,7 @@ class _WelcomeViewBodyState extends State<WelcomeViewBody>
                             curve: Curves.easeInOut,
                           );
                         } else {
-                          GoRouter.of(context).push(Routes.choiceuser);
+                          GoRouter.of(context).push(Routes.home);
                         }
                       },
                       borderRadius: BorderRadius.circular(16.r),

@@ -8,12 +8,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await setup(); // ✅ لازم يكون await لأن setup فيها Future
-  runApp(const MyApp());
+  runApp(const BANKY());
 }
 
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class BANKY extends StatelessWidget {
+  const BANKY({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +22,7 @@ class MyApp extends StatelessWidget {
       minTextAdapt: true,
       splitScreenMode: true,
       child: MaterialApp.router(
-      title: 'Bank System',
+      title: 'BANKY',
      debugShowCheckedModeBanner: false,
       routerConfig:  AppRouting.router,
     ));
